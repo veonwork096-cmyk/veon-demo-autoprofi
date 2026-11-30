@@ -1,0 +1,29 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phone } from "../data/site";
+const note = "Розділ у розробці";
+---
+<header class="site-header" data-rec="U-R005">
+  <div class="container site-header__row">
+    <a class="wordmark" href="#top" aria-label="АвтоПрофі, на початок сторінки"><span>Auto</span>Profi</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span class="menu-btn__open"><Icon name="menu" size={24} /></span>
+      <span class="menu-btn__close"><Icon name="close" size={24} /></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Основна навігація">
+      <ul class="site-nav__list">
+        <li><a href="#route">Де практика</a></li>
+        <li><a href="#path">Як навчатися</a></li>
+        <li><a href="#fleet">Автопарк</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+        <li class="site-nav__future"><FutureLink note={note}>Ціни та оплата</FutureLink></li>
+        <li class="site-nav__future"><FutureLink note={note}>Питання та відповіді</FutureLink></li>
+      </ul>
+      <div class="site-nav__act">
+        <a class="site-nav__tel" href={`tel:${phone.tel}`}>{phone.text}</a>
+        <a class="btn btn--sm" href={`tel:${phone.tel}`}>Зателефонувати</a>
+      </div>
+    </nav>
+  </div>
+</header>

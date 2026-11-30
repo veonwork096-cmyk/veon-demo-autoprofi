@@ -1,0 +1,38 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phone, telegram, instagram, email, classroom, startPoints, otherAddresses, map } from "../data/site";
+const note = "Розділ у розробці";
+---
+<footer class="site-footer" data-rec="U-R003,P-R007,S-R008">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="wordmark wordmark--dark" href="#top" aria-label="АвтоПрофі, на початок сторінки"><span>Auto</span>Profi</a>
+      <p>Автошкола категорії B у Львові</p>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Теоретичний клас</h2>
+      <p><a href={map(classroom.q)} target="_blank" rel="noopener">{classroom.name}</a></p>
+      <h2 class="site-footer__h">Інші адреси школи</h2>
+      <ul>
+        {otherAddresses.map((a) => <li><a href={map(a.q)} target="_blank" rel="noopener">{a.name}</a>{a.note && <span> ({a.note})</span>}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Точки старту практики</h2>
+      <ul>{startPoints.map((p) => <li>{p.name}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="site-footer__h">Зв’язок</h2>
+      <ul>
+        <li><a class="tabular" href={`tel:${phone.tel}`}>{phone.text}</a></li>
+        <li><a href={telegram} target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href={instagram} target="_blank" rel="noopener" aria-label="Instagram @autoprofi.lviv"><Icon name="instagram" size={18} /> @autoprofi.lviv</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><FutureLink note={note}>Ціни та оплата</FutureLink></li>
+        <li><FutureLink note={note}>Питання та відповіді</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom"><span>© 2026 АвтоПрофі, Львів</span></div>
+</footer>

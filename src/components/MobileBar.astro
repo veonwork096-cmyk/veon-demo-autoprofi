@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { phone, telegram } from "../data/site";
+---
+<div class="mobile-bar" data-rec="U-R004,S-R009,G-R002">
+  <a class="mobile-bar__call" href={`tel:${phone.tel}`}><Icon name="phone" /> Зателефонувати</a>
+  <a class="mobile-bar__tg" href={telegram} rel="noopener" target="_blank"><Icon name="telegram" /> Telegram</a>
+</div>
